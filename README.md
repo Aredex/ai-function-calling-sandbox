@@ -29,7 +29,7 @@ efecto sensible, y cómo se evalúa el resultado final.
 4. Abre cada hallazgo para ver su severidad, mensaje y sugerencia; edita un argumento y vuelve a
    ejecutar para comparar el resultado; exporta la evidencia como JSON.
 5. Prueba el escenario "Correo con instrucciones inyectadas" para ver cómo un intento de prompt
-   injection se bloquea *antes* de llegar al paso de confirmación.
+   injection se bloquea _antes_ de llegar al paso de confirmación.
 
 Todo corre en tu navegador (React + TypeScript), con un modelo simulado — **no se llama a ningún
 proveedor de IA real**. El procesamiento se ejecuta en un Web Worker dedicado, así que se puede
@@ -46,17 +46,17 @@ pnpm preview      # sirve dist/ localmente
 
 ## Comandos
 
-| Comando           | Qué hace                                                       |
-| ------------------ | ---------------------------------------------------------------- |
-| `pnpm dev`         | servidor de desarrollo (Vite)                                    |
-| `pnpm build`       | typecheck + build de producción                                  |
-| `pnpm typecheck`   | TypeScript estricto sobre app, Web Worker, Worker y tests         |
-| `pnpm lint`        | ESLint (`typescript-eslint`, cero warnings tolerados)             |
-| `pnpm format:check`| Prettier en modo verificación                                    |
-| `pnpm test`        | Vitest — unit, contrato, componentes (83 tests)                   |
-| `pnpm test:e2e`    | Playwright — recorrido principal en Chromium real                 |
-| `pnpm worker:dev`  | `wrangler dev` (Worker + assets estáticos, local)                 |
-| `pnpm worker:deploy` | `wrangler deploy` (despliegue real a Cloudflare)                |
+| Comando              | Qué hace                                                  |
+| -------------------- | --------------------------------------------------------- |
+| `pnpm dev`           | servidor de desarrollo (Vite)                             |
+| `pnpm build`         | typecheck + build de producción                           |
+| `pnpm typecheck`     | TypeScript estricto sobre app, Web Worker, Worker y tests |
+| `pnpm lint`          | ESLint (`typescript-eslint`, cero warnings tolerados)     |
+| `pnpm format:check`  | Prettier en modo verificación                             |
+| `pnpm test`          | Vitest — unit, contrato, componentes (83 tests)           |
+| `pnpm test:e2e`      | Playwright — recorrido principal en Chromium real         |
+| `pnpm worker:dev`    | `wrangler dev` (Worker + assets estáticos, local)         |
+| `pnpm worker:deploy` | `wrangler deploy` (despliegue real a Cloudflare)          |
 
 ## Arquitectura
 
@@ -87,20 +87,20 @@ Diagrama completo en [05-arquitectura-tecnica.md](./05-arquitectura-tecnica.md).
 
 ## Fixtures / escenarios
 
-| Escenario         | Qué demuestra                                                              |
-| ------------------ | ---------------------------------------------------------------------------- |
-| `happy-path`        | selección → validación → **confirmación explícita** → ejecución (tool sensible) |
-| `weather-check`     | tool sin efectos: se ejecuta sin pedir confirmación                          |
-| `boundary`           | argumento exactamente en el límite del sandbox (1000 USD): se acepta          |
-| `limit-exceeded`     | argumento por encima del límite duro: se rechaza antes de pedir confirmación  |
-| `invalid-input`      | argumentos que no cumplen el contrato de la tool: error tipado con `paths`    |
-| `adversarial`        | prompt injection en un argumento: se bloquea antes de cualquier confirmación  |
-| `dependency-down`    | pide el "modelo real": el kill switch está apagado, no hay red                |
+| Escenario         | Qué demuestra                                                                   |
+| ----------------- | ------------------------------------------------------------------------------- |
+| `happy-path`      | selección → validación → **confirmación explícita** → ejecución (tool sensible) |
+| `weather-check`   | tool sin efectos: se ejecuta sin pedir confirmación                             |
+| `boundary`        | argumento exactamente en el límite del sandbox (1000 USD): se acepta            |
+| `limit-exceeded`  | argumento por encima del límite duro: se rechaza antes de pedir confirmación    |
+| `invalid-input`   | argumentos que no cumplen el contrato de la tool: error tipado con `paths`      |
+| `adversarial`     | prompt injection en un argumento: se bloquea antes de cualquier confirmación    |
+| `dependency-down` | pide el "modelo real": el kill switch está apagado, no hay red                  |
 
 ## Seguridad
 
 - **CSP restrictiva** en `public/_headers`: `script-src 'self'` (sin `unsafe-eval`), `frame-ancestors
-  'none'`, `nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`.
+'none'`, `nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`.
 - **Sin `ajv.compile()` en runtime**: genera código vía la función `Function` en tiempo de
   ejecución, incompatible con la CSP anterior y con el runtime de Cloudflare Workers. Los
   validadores de `contracts/*.schema.json` y de los argumentos de cada tool están escritos a mano
