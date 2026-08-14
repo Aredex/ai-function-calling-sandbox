@@ -2,7 +2,8 @@
 
 # AI Function-Calling Sandbox
 
-**Demo:** https://ai-function-calling-sandbox.pages.dev _(URL real de producción; se completará tras el despliegue — ver sección Despliegue)_
+**Demo:** https://ai-function-calling-sandbox.alexcuesta-dev.workers.dev (pronto también en
+https://ai-function-calling-sandbox.alexcuesta.dev cuando el dominio quede adjuntado)
 **Repositorio:** https://github.com/Aredex/ai-function-calling-sandbox
 
 ## Problema
@@ -161,6 +162,13 @@ build estática desde el mismo Worker que aloja el adaptador opcional desactivad
 pnpm build
 npx wrangler deploy
 ```
+
+Desplegado como el Worker `ai-function-calling-sandbox` en
+`https://ai-function-calling-sandbox.alexcuesta-dev.workers.dev`. Smoke test tras el despliegue:
+`/` sirve la app (200, `<title>AI Function-Calling Sandbox</title>`), `/health` reporta
+`{"ok":true,"killSwitch":"off"}`, `/api/ai-function-calling-sandbox/runs` responde
+`DEPENDENCY_UNAVAILABLE` sin tocar ningún proveedor real, y las cabeceras de `public/_headers`
+(CSP, `X-Frame-Options`, etc.) llegan intactas.
 
 ## Decisiones
 
