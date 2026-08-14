@@ -1,0 +1,34 @@
+openapi: 3.1.0
+info:
+  title: 'AI Function-Calling Sandbox optional adapter'
+  version: 1.0.0
+  description: Optional serverless adapter. The deterministic browser mode remains canonical.
+servers:
+  - url: https://alexcuesta.dev/api/ai-function-calling-sandbox
+security: []
+paths:
+  /runs:
+    post:
+      operationId: createRun
+      summary: Execute a bounded project scenario
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: ./input.schema.json
+      responses:
+        '200':
+          description: Completed or partial run
+          content:
+            application/json:
+              schema:
+                $ref: ./output.schema.json
+        '400':
+          description: INPUT_INVALID
+        '413':
+          description: LIMIT_EXCEEDED
+        '429':
+          description: Rate limited
+        '503':
+          description: DEPENDENCY_UNAVAILABLE; client should use deterministic mode

@@ -1,0 +1,22 @@
+name = "ai-function-calling-sandbox"
+compatibility_date = "2026-08-14"
+main = "worker/src/index.ts"
+
+[assets]
+directory = "./dist"
+binding = "ASSETS"
+not_found_handling = "single-page-application"
+
+# Hard limits for the optional, disabled real-mode adapter (worker/src/index.ts),
+# documented per 08-seguridad-privacidad.md ("rate limit, body limit ... kill
+# switch"). KILL_SWITCH stays "off": this deployment holds no LLM provider API
+# key and never calls a real model. The deterministic browser engine is the
+# only mode demonstrated in production.
+[vars]
+KILL_SWITCH = "off"
+RATE_LIMIT_MAX_REQUESTS = "20"
+RATE_LIMIT_WINDOW_SECONDS = "60"
+MAX_BODY_BYTES = "20000"
+
+[observability]
+enabled = true

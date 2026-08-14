@@ -1,0 +1,12 @@
+{
+  "schemaVersion": "1.0.0",
+  "scenarioId": "happy-path",
+  "payload": {
+    "toolCallArguments": {
+      "to": "ops@cliente.demo",
+      "subject": "Bienvenida al entorno de pruebas",
+      "body": "Hola equipo, el entorno de pruebas ya está activo y listo para usarse."
+    }
+  },
+  "options": { "deterministic": true }
+}
