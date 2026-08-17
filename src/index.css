@@ -131,6 +131,10 @@ a {
   gap: var(--space-6);
 }
 
+.workbench > .panel {
+  min-width: 0;
+}
+
 @media (min-width: 900px) {
   .workbench {
     grid-template-columns: 2fr 3fr;

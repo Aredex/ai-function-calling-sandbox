@@ -30,7 +30,11 @@ export function ConfirmationPanel({ state, disabled, onApprove, onDeny }: Props)
         Esta tool tiene un efecto sensible ({state.tool.category}) y no se ejecutará sin tu
         confirmación explícita. Revisa los argumentos antes de decidir.
       </p>
-      <pre className="confirmation-panel__args mono">
+      <pre
+        className="confirmation-panel__args mono"
+        tabIndex={0}
+        aria-label="Argumentos de la tool para revisar"
+      >
         {JSON.stringify(state.toolCall.arguments, null, 2)}
       </pre>
       <div className="button-row">

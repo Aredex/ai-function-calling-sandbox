@@ -10,7 +10,7 @@ export function ScenarioSelector({ value, onChange, disabled }: Props) {
   return (
     <fieldset disabled={disabled} style={{ border: 'none', margin: 0, padding: 0 }}>
       <legend className="panel__legend">Elige un escenario</legend>
-      <ul className="scenario-list" role="radiogroup" aria-label="Escenario">
+      <ul className="scenario-list">
         {SCENARIOS.map((scenario) => (
           <li key={scenario.id}>
             <label className="scenario-option">
